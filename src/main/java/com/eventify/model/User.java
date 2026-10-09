@@ -1,0 +1,2 @@
+package com.eventify.model;
+public abstract class User { private int id; private String name,email,password,role; public User(int id,String name,String email,String password,String role){this.id=id;this.name=name;this.email=email;this.password=password;this.role=role;} public abstract String getDashboardMessage(); public int getId(){return id;} public String getName(){return name;} public String getEmail(){return email;} public String getPassword(){return password;} public String getRole(){return role;} public void setId(int id){this.id=id;} }
