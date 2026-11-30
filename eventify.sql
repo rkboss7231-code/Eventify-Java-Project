@@ -5,3 +5,16 @@ CREATE TABLE IF NOT EXISTS events (id INT PRIMARY KEY AUTO_INCREMENT,title VARCH
 INSERT INTO users(name,email,password,role) VALUES ('Admin User','admin@eventify.com','admin123','admin') ON DUPLICATE KEY UPDATE email=email;
 INSERT INTO users(name,email,password,role) VALUES ('Demo Organizer','organizer@eventify.com','org123','organizer') ON DUPLICATE KEY UPDATE email=email;
 INSERT INTO users(name,email,password,role) VALUES ('Demo Attendee','attendee@eventify.com','att123','attendee') ON DUPLICATE KEY UPDATE email=email;
+
+
+-- Event booking/registration records (college project scope; no real payment gateway)
+CREATE TABLE IF NOT EXISTS registrations (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    event_id INT NOT NULL,
+    registration_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(30) NOT NULL DEFAULT 'confirmed',
+    UNIQUE KEY uq_user_event (user_id, event_id),
+    CONSTRAINT fk_registration_user FOREIGN KEY (user_id) REFERENCES users(id),
+    CONSTRAINT fk_registration_event FOREIGN KEY (event_id) REFERENCES events(id)
+);
