@@ -14,3 +14,7 @@ services:
         sync: false
       - key: EVENTIFY_DB_PASSWORD
         sync: false
+      - key: EVENTIFY_SMTP_USER
+        sync: false
+      - key: EVENTIFY_SMTP_PASSWORD
+        sync: false

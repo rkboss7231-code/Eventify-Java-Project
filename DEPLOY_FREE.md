@@ -59,6 +59,8 @@ Render deploys from your GitHub repository, so commit and push this project firs
    | `EVENTIFY_DB_URL` | `jdbc:mysql://<HOST>:4000/eventify?sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2,TLSv1.3` |
    | `EVENTIFY_DB_USER` | your TiDB user, e.g. `xxxxxx.root` |
    | `EVENTIFY_DB_PASSWORD` | your TiDB password |
+   | `EVENTIFY_SMTP_USER` | Gmail address that sends OTP emails |
+   | `EVENTIFY_SMTP_PASSWORD` | Gmail App Password (16 characters) |
 
    You do **not** set `PORT` — Render provides it automatically and the Dockerfile uses it.
 5. Click **Create Web Service**. The first Docker build takes a few minutes
