@@ -1,0 +1,16 @@
+# Render Blueprint: free Docker web service for Eventify.
+# Database env vars are set in the Render dashboard (sync: false = you fill them in).
+services:
+  - type: web
+    name: eventify
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: EVENTIFY_DB_URL
+        sync: false
+      - key: EVENTIFY_DB_USER
+        sync: false
+      - key: EVENTIFY_DB_PASSWORD
+        sync: false

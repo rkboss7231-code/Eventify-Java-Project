@@ -18,16 +18,14 @@ import com.eventify.model.User;
 public class MySQLUserDAO implements UserDAO {
 
     @Override
-    public User findByEmailAndPassword(String email, String password)
-            throws DatabaseException {
+    public User findByEmail(String email) throws DatabaseException {
 
-        String sql = "SELECT id, name, email, password, role FROM users WHERE email=? AND password=?";
+        String sql = "SELECT id, name, email, password, role FROM users WHERE email=?";
 
         try (Connection c = MySQLConnection.getConnection();
              PreparedStatement p = c.prepareStatement(sql)) {
 
             p.setString(1, email);
-            p.setString(2, password);
 
             try (ResultSet r = p.executeQuery()) {
                 if (r.next()) {
@@ -37,9 +35,24 @@ public class MySQLUserDAO implements UserDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("LOGIN DATABASE ERROR:");
-            e.printStackTrace();
-            throw new DatabaseException("Could not login user.", e);
+            throw new DatabaseException("Could not load user.", e);
+        }
+    }
+
+    @Override
+    public void updatePassword(int userId, String storedPassword) throws DatabaseException {
+
+        String sql = "UPDATE users SET password=? WHERE id=?";
+
+        try (Connection c = MySQLConnection.getConnection();
+             PreparedStatement p = c.prepareStatement(sql)) {
+
+            p.setString(1, storedPassword);
+            p.setInt(2, userId);
+            p.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new DatabaseException("Could not update password.", e);
         }
     }
 
